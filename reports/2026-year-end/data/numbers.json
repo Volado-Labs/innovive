@@ -1,0 +1,149 @@
+{
+  "sales_inquiries": 81.0,
+  "sales_by_month": {
+    "Jul": 14.0,
+    "Aug": 16.0,
+    "Sep": 16.0,
+    "Oct": 19.0,
+    "Nov": 13.0,
+    "Dec": 3.0
+  },
+  "unclassified_dec": 15.0,
+  "unclassified_h2": 30.0,
+  "form_submissions": 311.0,
+  "by_type": {
+    "bot_spam": 23.0,
+    "existing_customer": 10.0,
+    "general_inquiry": 7.0,
+    "job_application": 129.0,
+    "sales_inquiry": 81.0,
+    "service_request": 10.0,
+    "unclassified": 30.0,
+    "vendor_spam": 21.0
+  },
+  "lead_sources": {
+    "Direct": 37.0,
+    "Organic search": 43.0,
+    "Referral": 1.0
+  },
+  "self_reported": {
+    "Already a customer": 30.0,
+    "Colleague recommendation": 7.0,
+    "LinkedIn": 2.0,
+    "Other": 15.0,
+    "Search engine": 19.0,
+    "Trade show or conference": 7.0
+  },
+  "sessions": 8550.0,
+  "sessions_by_month": {
+    "Jul": 2402.0,
+    "Aug": 1387.0,
+    "Sep": 1559.0,
+    "Oct": 1285.0,
+    "Nov": 1156.0,
+    "Dec": 761.0
+  },
+  "channels": {
+    "AI Assistant": 96.0,
+    "Direct": 2897.0,
+    "Email": 118.0,
+    "Organic Search": 4979.0,
+    "Organic Social": 82.0,
+    "Organic Video": 6.0,
+    "Paid Social": 32.0,
+    "Referral": 241.0,
+    "Unassigned": 93.0
+  },
+  "ai_sessions_h1": 1.0,
+  "engagement_jul": 0.4667,
+  "engagement_aug_nov_avg": 0.5687,
+  "gsc_clicks": 6621.0,
+  "gsc_clicks_by_month": {
+    "Jul": 1267.0,
+    "Aug": 1217.0,
+    "Sep": 1285.0,
+    "Oct": 1161.0,
+    "Nov": 1015.0,
+    "Dec": 676.0
+  },
+  "gsc_ctr_by_month": {
+    "May": 0.0619,
+    "Jun": 0.0611,
+    "Jul": 0.0617,
+    "Aug": 0.0687,
+    "Sep": 0.0875,
+    "Oct": 0.0852,
+    "Nov": 0.0792,
+    "Dec": 0.0645
+  },
+  "gsc_ctr_may_jul": 0.061566666666666665,
+  "gsc_ctr_sep_nov": 0.08396666666666668,
+  "gsc_impressions_h2": 89887.0,
+  "gsc_impressions_h1": 115391.0,
+  "kl_campaigns": 7.0,
+  "kl_recipients": 15449.0,
+  "kl_opens": 3956.0,
+  "kl_clicks": 1380.0,
+  "kl_click_rate": 0.08932616997863939,
+  "kl_open_rate": 0.25606835393876626,
+  "kl_click_rate_h1": 0.06007526513855628,
+  "li_posts": 25,
+  "li_post_impressions": 29686.0,
+  "li_top_posts": [
+    [
+      "2026-11-03 \u00b7 What a memorable #AALAS2026 it was! Thank you, AALAS and Hou",
+      2293.0
+    ],
+    [
+      "2026-11-21 \u00b7 While it poured in San Diego, our team gathered together for",
+      1958.0
+    ],
+    [
+      "2026-10-15 \u00b7 We're counting down the days until AALAS 2026 in Houston, TX",
+      1837.0
+    ],
+    [
+      "2026-10-26 \u00b7 What a way to kick off #AALAS2026! Thank you to everyone who",
+      1761.0
+    ]
+  ],
+  "li_followers_jun": 6142.0,
+  "li_followers_sep": 6341.0,
+  "hubspot": {
+    "source": "HubSpot portal 246069906, Contacts index, filtered by Lifecycle stage and Create date (read 2026-12-22 via HubSpot connector search totals)",
+    "read": "2026-12-22",
+    "contacts_total": 616,
+    "contacts_created_since_jul1": 527,
+    "lifecycle": {
+      "Lead": 541,
+      "Sales qualified lead": 50,
+      "Other / subscriber / blank": 25
+    },
+    "aalas_import": {
+      "new": 167,
+      "updated": 6,
+      "date": "2026-12-14",
+      "source": "Vault, Dec 14 HubSpot-NetSuite working session"
+    },
+    "netsuite_order_sync": "NetSuite sales orders sync one-way into HubSpot; orders importing since Dec 2026 and visible on company records"
+  },
+  "wins": [
+    {
+      "title": "Tufts Cummings School of Veterinary Medicine",
+      "amount": 52064,
+      "order": "SO119052: 3x Innorack 3.5 units (54 cages), created from quote Q21947 on Oct 16, 2026",
+      "path": "Sherry Castonguay found innovive.com through Google (HubSpot original source: Organic search) and submitted the Contact Us form on Oct 16, 2026 asking for a quote on 3x Innorack 3.5. The quote and order match the product, quantity and date.",
+      "status": "Confirmed by matching HubSpot contact 538407347910 to NetSuite order. Order-to-contact association in HubSpot still pending (connector lacks order read scope).",
+      "confidence": "confirmed"
+    },
+    {
+      "title": "CCRM Fertility (Lone Tree)",
+      "amount": 76644.4,
+      "order": "NetSuite deals 'CCRM IVF Lonetree', opened Jul 27 and Aug 28, both closed won Sep 8, 2026",
+      "path": "Liz Jannaman, Operations Manager: organic Google visit to the mouse caging page, Wix contact form May 5, 2026.",
+      "status": "Name match only, not a system link. Sales should confirm before it goes on a board slide.",
+      "confidence": "to_confirm"
+    }
+  ],
+  "as_of": "2026-12-21"
+}

@@ -1,0 +1,11 @@
+GPT Image 2 via the Image API CLI
+1024 × 1024 PNG, medium quality
+
+innovive-badge-silver-octagon.png
+
+Design one original, front-facing customer satisfaction badge for Innovive’s life sciences website. A wide clipped-corner octagonal plaque in cool satin silver and white enamel, with a fine cobalt inset rule and a bold squared cobalt ribbon across the lower third. Show the literal lines “97%”, “CUSTOMER SATISFACTION”, and “Innovive customer survey”, exactly once each. Center the digits 97 on the geometric axis, with a smaller percent sign immediately to their right. Put the title on the ribbon, and center the survey credit on a broad, clean area below it with ample padding from the ribbon and edges. Small outlined check mark above the number. Navy #00255E, cobalt #244DC0, cool white and pale blue. Crisp, symmetric contemporary vector-style design with subtle silver bevel, engineered rather than ornate. Full badge centered on a pure white background with small even margins, flat front elevation. No shadows beyond the badge, extra text, stars, third-party certification claims, or watermarks. Keep everything readable at web badge size.
+
+innovive-badge-navy-crest.png
+
+Design one original, front-facing customer satisfaction badge for Innovive’s life sciences website. A tall navy heater shield with squared shoulders, gently rounded lower sides and a single pointed base. Deep midnight blue enamel, double-line ice-blue edge, a minimal light-blue check mark near the top, and a bright blue fitted banner across the middle-lower area. Show the literal lines “97%”, “CUSTOMER SATISFACTION”, and “Innovive customer survey”, exactly once each. Center digits 97 on the shield axis, with a smaller percent sign to their right. Put the title on the banner, and place the survey credit centered in the broad area below the banner, with comfortable breathing room and clear space before the shield tapers. Use an Inter-like sans serif, strong contrast and precise, modern geometric forms. Flat front elevation, full badge centered on a pure white background with small even margins. No mockup props, cast shadow, texture noise, stars, certification claims, or watermarks. Keep all copy legible at web badge size.
+

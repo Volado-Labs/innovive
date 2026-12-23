@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Innovive Customer Satisfaction Badge</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    .innovive-badge {
+      --cut: polygon(49% 0, 51% 0, 97.5% 20%, 100% 23%, 100% 77%, 97.5% 80%, 51% 100%, 49% 100%, 2.5% 80%, 0 77%, 0 23%, 2.5% 20%);
+      position: relative;
+      isolation: isolate;
+      width: 16.5em;
+      height: 17.5em;
+      color: var(--ink);
+      font: 16px/1 Inter, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .innovive-badge__frame {
+      position: absolute;
+      inset: 0 6.5%;
+      background: var(--rim);
+    }
+
+    .innovive-badge__frame,
+    .innovive-badge__frame::before,
+    .innovive-badge__frame::after {
+      clip-path: var(--cut);
+    }
+
+    .innovive-badge__frame::before,
+    .innovive-badge__frame::after {
+      content: "";
+      position: absolute;
+    }
+
+    .innovive-badge__frame::before { inset: 0.37em; background: var(--keyline); }
+    .innovive-badge__frame::after { inset: 0.46em; background: var(--face); }
+
+    .innovive-badge__medallion {
+      position: absolute;
+      top: 2.65em;
+      inset-inline: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.63em;
+    }
+
+    .innovive-badge__medallion::before,
+    .innovive-badge__medallion::after {
+      content: "";
+      width: 2em;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rule));
+    }
+
+    .innovive-badge__medallion::after { transform: scaleX(-1); }
+
+    .innovive-badge__check {
+      display: grid;
+      place-items: center;
+      width: 2.2em;
+      height: 2.2em;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      color: var(--check);
+      background: var(--check-bg);
+    }
+
+    .innovive-badge__check::after {
+      content: "";
+      width: 0.84em;
+      height: 0.48em;
+      margin-top: -0.18em;
+      border-bottom: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: rotate(-45deg);
+    }
+
+    .innovive-badge__score { position: absolute; top: 5.04em; inset-inline: 0; }
+    .innovive-badge__stat {
+      display: inline-flex;
+      align-items: baseline;
+      font-size: 4.45em;
+      font-weight: 790;
+      letter-spacing: -0.068em;
+    }
+
+    .innovive-badge__percent {
+      width: 0;
+      transform: translateX(0.13em);
+      font-size: 0.51em;
+      letter-spacing: -0.035em;
+    }
+
+    .innovive-badge__ribbon {
+      position: absolute;
+      top: 10.32em;
+      inset-inline: 0;
+      background: linear-gradient(90deg, var(--ribbon-fold) 0 7%, transparent 7% 93%, var(--ribbon-fold) 93%);
+      clip-path: polygon(0 0, 100% 0, 99% 76%, 93% 100%, 7% 100%, 1% 76%);
+    }
+
+    .innovive-badge__ribbon::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 24%;
+      border-block: 1px solid var(--ribbon-edge);
+      background: var(--ribbon-face);
+    }
+
+    .innovive-badge__label {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 2.86em;
+      margin-bottom: 0.9em;
+      color: #fff;
+      font-size: 0.84em;
+      font-weight: 750;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+    }
+
+    .innovive-badge__source {
+      position: absolute;
+      top: 18.4em;
+      inset-inline: 0;
+      color: var(--source);
+      font-size: 0.74em;
+      font-weight: 620;
+    }
+
+    .innovive-badge--seal {
+      --ink: #00255e;
+      --source: #355173;
+      --rim: linear-gradient(151deg, #afc9ee, #f9fcff 28%, #8aabdc 55%, #f8fbff 78%, #8aabdc);
+      --keyline: #84a5d5;
+      --face: linear-gradient(144deg, #fff 15%, #f6faff 43%, #e9f1ff 43.2%, #dbe8fc 79%, #f4f8ff);
+      --rule: #a9c2e9;
+      --check: #224eb2;
+      --check-bg: #edf4ff;
+      --ribbon-face: linear-gradient(106deg, #193aa8, #2653c6 62%, #2058bd);
+      --ribbon-fold: #0d2b78;
+      --ribbon-edge: #80a5ff;
+    }
+
+    .innovive-badge--footer {
+      --ink: #fff;
+      --source: #d0e3ff;
+      --rim: linear-gradient(151deg, #8faeff, #c6dcff 24%, #467bc5 49%, #9cbdff 76%, #5c86d4);
+      --keyline: #b1cfff;
+      --face: linear-gradient(144deg, #265eb1 15%, #1b4b9e 43%, #173d85 43.2%, #0b254b 75%);
+      --rule: #7aa5e3;
+      --check: #e1eeff;
+      --check-bg: #174183;
+      --ribbon-face: linear-gradient(106deg, #082047, #103266 63%, #10294f);
+      --ribbon-fold: #06152f;
+      --ribbon-edge: #6797df;
+      font-size: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7fb; color: #00223d; font: 400 15px/1.55 Inter, system-ui, sans-serif; }
+    main { width: min(1120px, 100% - 64px); margin: 0 auto; padding-block: 52px 42px; }
+    header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+    .wordmark { display: block; width: 66px; height: auto; margin-bottom: 18px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(32px, 4.6vw, 52px); letter-spacing: -0.045em; line-height: 1.08; font-weight: 740; }
+    h2 { font-size: 20px; line-height: 1.25; letter-spacing: -0.032em; }
+    .status { align-self: flex-end; color: #425876; font-size: 13px; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    article { overflow: hidden; border: 1px solid #d8e2ee; border-radius: 20px; background: #fff; }
+    .stage { display: grid; min-height: 352px; padding: 24px; place-items: center; }
+    .stage--light {
+      background: radial-gradient(ellipse at 50% 52%, #e7efff, #f6f9ff 68%);
+    }
+    .stage--dark {
+      background: radial-gradient(ellipse at 50% 50%, #0e3555, #03273f 70%);
+    }
+    .stage .innovive-badge { filter: drop-shadow(0 10px 13px #051b3f2e); }
+    .details { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; column-gap: 16px; row-gap: 8px; padding: 20px 22px 22px; }
+    .details p { margin-top: 7px; color: #425876; font-size: 13px; }
+    a { color: #2459ad; text-underline-offset: 3px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      main { width: min(520px, 100% - 32px); padding-block: 30px; }
+      header { margin-bottom: 19px; row-gap: 9px; }
+      .options { grid-template-columns: 1fr; gap: 14px; }
+      .stage { min-height: 0; padding: 24px 8px; }
+      .details { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <img class="wordmark" src="../../brand/innovive-3/Color/Dark/Innovive Color Logo Dark.svg" width="280" height="156" alt="Innovive">
+        <h1>Customer Satisfaction Badge</h1>
+      </div>
+      <p class="status">Design review</p>
+    </header>
+
+    <div class="options">
+      <article aria-labelledby="seal-heading">
+        <div class="stage stage--light">
+          <div class="innovive-badge innovive-badge--seal">
+            <span class="innovive-badge__frame" aria-hidden="true"></span>
+            <span class="innovive-badge__medallion" aria-hidden="true"><span class="innovive-badge__check"></span></span>
+            <span class="innovive-badge__score"><strong class="innovive-badge__stat">97<span class="innovive-badge__percent">%</span></strong></span>
+            <span class="innovive-badge__ribbon"><span class="innovive-badge__label">Customer satisfaction</span></span>
+            <span class="innovive-badge__source">Innovive customer survey</span>
+          </div>
+        </div>
+        <div class="details">
+          <div>
+            <h2 id="seal-heading">Homepage seal</h2>
+            <p>Place beside the homepage testimonials.</p>
+          </div>
+          <a href="homepage-seal.png" download>Download seal PNG</a>
+        </div>
+      </article>
+
+      <article aria-labelledby="footer-heading">
+        <div class="stage stage--dark">
+          <div class="innovive-badge innovive-badge--footer">
+            <span class="innovive-badge__frame" aria-hidden="true"></span>
+            <span class="innovive-badge__medallion" aria-hidden="true"><span class="innovive-badge__check"></span></span>
+            <span class="innovive-badge__score"><strong class="innovive-badge__stat">97<span class="innovive-badge__percent">%</span></strong></span>
+            <span class="innovive-badge__ribbon"><span class="innovive-badge__label">Customer satisfaction</span></span>
+            <span class="innovive-badge__source">Innovive customer survey</span>
+          </div>
+        </div>
+        <div class="details">
+          <div>
+            <h2 id="footer-heading">Footer badge</h2>
+            <p>Place in the footer’s Innovive column.</p>
+          </div>
+          <a href="footer-badge.png" download>Download footer PNG</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

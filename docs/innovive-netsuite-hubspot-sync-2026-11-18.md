@@ -36,6 +36,11 @@ Internal project reference | November 18, 2026
 - The [Customers and purchases report](https://dashboard.voladolabs.ai/innovive?view=purchases) is live, but the initial import and company-field backfill were still pending in the recorded implementation. The UCLA order, source-status values, direct order/opportunity contact links, and product lines still need end-to-end verification. This evidence is from the implementation notes, not a fresh CRM check.
 - NetSuite is the authority for current-customer status. HubSpot lifecycle stage and a customer's form answer are not proof. The implementation audit found 2,711 active companies missing a domain and 21 duplicate domains, so no match is not evidence of a new customer.
 
+## November 19 UCLA order test record
+
+- Rasan confirmed [UCLA sales order SO118806](https://mail.google.com/mail/u/?authuser=collin%40voladolabs.com#all/1a1f51702d452b4e), NetSuite internal ID `13273497`, created November 17, 2026, subsidiary Innovive. It satisfies the two documented filters (created after January 1 and Innovive subsidiary); this does not establish successful import.
+- Once the initial scan is complete, look for both identifiers in HubSpot Orders. If absent, check Settings → Integrations → Connected Apps → NetSuite → CRM syncs → Orders → Excluded or Failing and verify the live filter and any matching-identifier requirement against the record. If present, verify the associated NetSuite site, contact and opportunity separately. Do not use the Deals view alone to conclude that the order did not sync.
+
 ## November 19 intake verification
 
 - [HubSpot documents a form exception](https://knowledge.hubspot.com/object-settings/automatically-create-and-associate-companies-with-contacts): a submission containing company-object properties may associate a company even with global auto-association off or the domain excluded. If no company domain property is submitted, the contact email can match an existing HubSpot company domain in this form flow. With global automation enabled, HubSpot chooses one matching company when several share a domain; there is no configurable tie-break. Do not treat that choice as a NetSuite site match.
@@ -47,6 +52,9 @@ Internal project reference | November 18, 2026
 - In the [SEO call](https://notes.granola.ai/d/f3d5dbc4-6d27-487b-b0fc-d27c6566b0ab), Victoria asked about the 1,000 marketing-contact tier. The 396 discussed was a meeting figure, not a freshly verified billing count. Billable marketing-contact status, inclusion in the Marketing Leads view, and verified NetSuite customer status are separate concepts.
 - [HubSpot's form defaults](https://knowledge.hubspot.com/records/default-marketing-statuses-for-created-contacts) can make submitters marketing even when Innovive sends no email from HubSpot. Audit contacts marked Marketing using the [Marketing contact status source type/name properties](https://knowledge.hubspot.com/properties/hubspots-default-contact-properties); group by source/form, then check the current count, tier and update date in Account & Billing. Confirm imports and integrations separately. Reserve marketing status for contacts Innovive actually plans to reach using HubSpot marketing tools.
 - Non-marketing status does not delete the CRM contact or prevent its use in the CRM. [HubSpot billing](https://knowledge.hubspot.com/account/understand-marketing-contacts-billing) notes that non-marketing changes take effect on the account's next update date and exceeding the tier can trigger an automatic upgrade. No contact statuses, forms, or billing settings were changed during this review.
+
+- Before the AALAS/My Green Lab imports, confirm the live tier, usage, and update date. HubSpot's separate [Maximum Marketing Contacts setting](https://knowledge.hubspot.com/account/understand-marketing-contacts-billing#set-a-maximum-number-of-marketing-contacts) is under Account & Billing → Marketing Contacts. A super admin or user with Modify Billing permission can set a ceiling at or below the verified tier so overflow from forms, workflows, and imports is created as non-marketing rather than raising the billable count. Confirm form-driven marketing-email dependencies first; the current ceiling is unverified and no change was made.
+- The November 19 follow-up draft reports 348 marketing contacts out of 396 CRM contacts and proposes reclassifying 174 (113 applicants, 40 bot submissions, 21 vendor pitches). These are draft-reported counts, not independently checked here. If approved and applied, the projected 174 remaining marketing contacts would be effective at the next update date, all else equal; this does not remove any CRM records.
 
 ## November 19 company sync notice
 
@@ -68,3 +76,11 @@ Internal project reference | November 18, 2026
 ## November 19 Marketing Leads view update
 
 Saved view 358089712 now uses a single AND group: inquiry_type IN [sales_inquiry] and vl_customer_match IN [confirmed_noncustomer, inactive]. No lifecycle-stage inference is used. Unknown and ambiguous statuses remain outside the view until verified. The existing view name and sharing were preserved. Reload confirmed the saved filters and 22 matching contacts. Screenshot: docs/screenshots/2026-11-19-marketing-leads-filtered.jpg.
+
+## November 19 order subsidiary diagnostic test
+
+Collin supplied SO118806, NetSuite internal ID 13273497, with Created date 11/17 and Subsidiary Innovive. In the confirmed-2026-order context it should satisfy the original filters. The connector's all-status search returns no activity for the order, so its exclusion is not established. Activity date in the sync log describes processing and does not establish source creation date.
+
+Read-only comparison confirmed the working invoice sync uses only Created Date after January 1, 2026, with 21,942 records in sync. Orders had zero in sync, zero failing and 46,660 excluded before the test. All nine order statuses are mapped. Subsidiary evaluation remains a hypothesis; no direct source inspection is available without a NetSuite login.
+
+At 1:34 PM Central, saved a bounded diagnostic exception: (Created date after Jan 1, 2026 AND Subsidiary = Innovive) OR (Record ID = 13273497 AND Created date after Jan 1, 2026). Reopened and verified the exact saved criteria. Only this known order can bypass subsidiary; other records retain the original eligibility rule. All 17 mappings, nine statuses and one-way direction remain. HubSpot confirmed the update and queued a new pass with reset displayed counters. Test result remains pending. Reset counts do not establish that any order imported. Proof: [saved diagnostic filters](screenshots/2026-11-19-order-subsidiary-single-record-test.jpg).
